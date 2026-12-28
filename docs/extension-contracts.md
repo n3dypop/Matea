@@ -2,7 +2,7 @@
 
 ## Executable public boundary
 
-`examples/external-widget` is a separate package. Its Badge implements only public Component, Input, Response and View/Theme contracts; no runtime change or private import is needed. The parent maps its boolean action and owns application focus. Run `cargo run -p matea-example-external-widget` or append `-- --snapshot`.
+`examples/external-widget` is a separate package. Its Badge implements only public Component, Input, Response and View/Theme contracts; no runtime change or private import is needed. The parent forwards input to it, discards the returned boolean response, and owns application focus. Run `cargo run -p matea-example-external-widget` or append `-- --snapshot`.
 
 A Component owns state; `event(input, focused)` returns consumed and optional typed action; `view(theme, focused)` is read-only. Child actions do not directly control the terminal. A parent forwards an event once, routes only to the focused target and maps actions to its own Message. Components may expose domain-specific constructors, sizing and methods while preserving these shared contracts. Effects requested by a parent use the normal runtime cancellation path. Each app instance owns its component state; dropping it releases those values.
 
